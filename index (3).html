@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Votre carte VTC, votre situation — Faisons le point</title>
+  <meta name="description" content="Vous avez une carte VTC ? Répondez à quelques questions en 30 secondes.">
+  <style>
+    :root{--bg:#0b1220;--panel:#111c2e;--panel2:#17243a;--text:#f7f9fc;--muted:#a9b5c8;--line:#2a3a53;--lime:#c8f169;--lime2:#b4e64c;--blue:#77a9ff;--danger:#ff8f8f}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 75% 5%,#1b3150 0,transparent 35%),linear-gradient(145deg,#0b1220,#101a2b 60%,#0b1220);color:var(--text);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+    a{color:inherit} .wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+    header{padding:24px 0;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px}
+    .brand-mark{width:38px;height:38px;border-radius:13px;background:var(--lime);color:#152018;display:grid;place-items:center;font-weight:950;font-size:19px}
+    .top-note{color:var(--muted);font-size:13px}
+    .hero{display:grid;grid-template-columns:1.04fr .96fr;gap:52px;align-items:center;padding:54px 0 74px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--lime);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+    .eyebrow:before{content:"";width:22px;height:2px;background:var(--lime)}
+    h1{font-size:clamp(38px,5.3vw,64px);line-height:1.03;letter-spacing:-2.7px;margin:18px 0}
+    h1 span{color:var(--lime)}
+    .intro{color:#bdc8d8;font-size:18px;max-width:530px;line-height:1.65}
+    .benefits{display:flex;gap:18px;flex-wrap:wrap;margin-top:27px;color:#d9e2ef;font-size:13px}
+    .benefits span{display:flex;gap:7px;align-items:center}.check{color:var(--lime);font-weight:900}
+    .hero-card{background:linear-gradient(160deg,rgba(26,42,65,.96),rgba(15,26,43,.96));border:1px solid #31435c;border-radius:26px;padding:27px;box-shadow:0 25px 80px #0005;position:relative;overflow:hidden}
+    .hero-card:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#c8f16912;right:-65px;top:-75px}
+    .card-label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1.2px;font-weight:800}
+    .big-number{font-size:42px;font-weight:900;letter-spacing:-2px;margin:7px 0 2px}
+    .big-number span{color:var(--lime)}
+    .mini-copy{color:var(--muted);font-size:13px}
+    .steps-preview{display:grid;gap:12px;margin-top:26px}
+    .preview-row{display:flex;align-items:center;gap:12px;background:#ffffff08;border:1px solid #ffffff0d;padding:12px;border-radius:14px;font-size:14px}
+    .preview-icon{width:34px;height:34px;border-radius:10px;background:#c8f1691c;color:var(--lime);display:grid;place-items:center;font-weight:900}
+    .section{padding:26px 0 90px}
+    .form-shell{max-width:760px;margin:auto;background:rgba(17,28,46,.94);border:1px solid var(--line);border-radius:26px;box-shadow:0 25px 70px #0005;overflow:hidden}
+    .form-head{padding:25px 28px 18px;border-bottom:1px solid var(--line)}
+    .form-head-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .form-head h2{margin:0;font-size:22px;letter-spacing:-.5px}
+    .time-pill{font-size:12px;color:var(--lime);border:1px solid #c8f16955;background:#c8f16912;border-radius:30px;padding:6px 10px;white-space:nowrap}
+    .progress{height:5px;background:#27364c;border-radius:9px;margin-top:18px;overflow:hidden}
+    .progress-bar{height:100%;width:0;background:var(--lime);transition:width .25s ease}
+    .step-count{font-size:12px;color:var(--muted);margin-top:8px}
+    .form-body{padding:28px}
+    .question{font-size:24px;line-height:1.2;letter-spacing:-.7px;font-weight:800;margin:0 0 8px}
+    .subquestion{color:var(--muted);margin:0 0 22px;font-size:14px}
+    .options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .option{position:relative}
+    .option input{position:absolute;opacity:0;pointer-events:none}
+    .option label{min-height:65px;display:flex;align-items:center;gap:12px;padding:14px 15px;border:1px solid #34455f;background:#152238;border-radius:14px;cursor:pointer;transition:.18s ease;font-weight:650}
+    .option label:hover{border-color:#8194b2;transform:translateY(-1px)}
+    .option input:checked+label{border-color:var(--lime);background:#c8f16914;box-shadow:inset 0 0 0 1px var(--lime)}
+    .option input:focus-visible+label{outline:3px solid #77a9ff;outline-offset:3px}
+    .option .radio-dot{width:19px;height:19px;flex:none;border:1.5px solid #71819a;border-radius:50%;display:grid;place-items:center}
+    .option input:checked+label .radio-dot{border-color:var(--lime)}
+    .option input:checked+label .radio-dot:after{content:"";width:9px;height:9px;border-radius:50%;background:var(--lime)}
+    .field{display:grid;gap:8px;margin:0 0 17px}
+    .field label{font-size:13px;color:#dce5f1;font-weight:700}
+    .field input,.field select{width:100%;background:#0d1829;color:white;border:1px solid #3a4b64;border-radius:12px;padding:15px 14px;font:inherit;outline:none}
+    .field input:focus,.field select:focus{border-color:var(--lime);box-shadow:0 0 0 3px #c8f16920}
+    .field input::placeholder{color:#718099}
+    .field small{color:var(--muted);font-size:12px}
+    .consent{display:flex;gap:11px;align-items:flex-start;color:#bdc8d8;font-size:12px;margin:18px 0}
+    .consent input{accent-color:var(--lime);margin-top:3px}
+    .actions{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+    button{border:0;border-radius:12px;padding:14px 21px;font:inherit;font-weight:800;cursor:pointer}
+    .primary{background:var(--lime);color:#172112;min-width:145px;box-shadow:0 8px 25px #c8f16920}
+    .primary:hover{background:var(--lime2);transform:translateY(-1px)}
+    .secondary{background:transparent;color:#c5d0df;border:1px solid #40516a}
+    button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+    .error{color:var(--danger);font-size:13px;margin-top:13px;min-height:18px}
+    .success{text-align:center;padding:28px 8px 18px}
+    .success-icon{width:64px;height:64px;border-radius:20px;background:#c8f1691c;color:var(--lime);display:grid;place-items:center;font-size:30px;margin:0 auto 18px}
+    .success h3{font-size:28px;margin:0 0 9px}.success p{color:var(--muted);max-width:440px;margin:0 auto}
+    .fineprint{color:#8190a6;font-size:11px;margin-top:17px}
+    footer{border-top:1px solid #ffffff12;padding:25px 0 35px;color:#8290a5;font-size:12px}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;gap:28px;padding:38px 0 50px}.hero-card{max-width:560px}.top-note{display:none}}
+    @media(max-width:560px){.wrap{width:min(100% - 24px,720px)}header{padding:17px 0}.hero{padding-top:28px}h1{letter-spacing:-1.7px}.intro{font-size:16px}.form-head{padding:20px 18px 15px}.form-body{padding:22px 18px}.options{grid-template-columns:1fr}.question{font-size:22px}.option label{min-height:58px}.actions button{flex:1}.big-number{font-size:36px}}
+  </style>
+</head>
+<body>
+<header class="wrap">
+  <div class="brand"><div class="brand-mark">V</div><span>VTC<span style="color:var(--lime)"> CONNECT</span></span></div>
+  <div class="top-note">Simple · Rapide · Sans engagement</div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div>
+      <div class="eyebrow">Vous avez une carte VTC ?</div>
+      <h1>Votre carte VTC<br><span>peut encore servir.</span></h1>
+      <p class="intro">Vous avez une carte VTC mais vous ne travaillez pas, ou très peu, avec ? Faites le point sur votre situation. Quelques réponses suffisent pour être recontacté.</p>
+      <div class="benefits">
+        <span><b class="check">✓</b> 30 secondes</span>
+        <span><b class="check">✓</b> Réponse confidentielle</span>
+        <span><b class="check">✓</b> Sans engagement</span>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div class="card-label">Questionnaire express</div>
+      <div class="big-number">30 <span>sec.</span></div>
+      <div class="mini-copy">Pour nous indiquer votre situation VTC.</div>
+      <div class="steps-preview">
+        <div class="preview-row"><div class="preview-icon">01</div><div>Votre situation et votre carte</div></div>
+        <div class="preview-row"><div class="preview-icon">02</div><div>Votre utilisation d'Uber / Bolt</div></div>
+        <div class="preview-row"><div class="preview-icon">03</div><div>Vos coordonnées pour vous contacter</div></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="section wrap" id="questionnaire">
+    <div class="form-shell">
+      <div class="form-head">
+        <div class="form-head-top"><h2>Faisons le point</h2><span class="time-pill">⏱ 30 secondes</span></div>
+        <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="step-count" id="stepCount">Étape 1</div>
+      </div>
+      <div class="form-body">
+        <form id="leadForm" novalidate>
+          <div id="questionArea"></div>
+          <div class="error" id="error" role="alert"></div>
+          <div class="actions" id="actions">
+            <button type="button" class="secondary" id="backBtn" hidden>Retour</button>
+            <button type="button" class="primary" id="nextBtn">Continuer →</button>
+          </div>
+        </form>
+        <div class="success" id="success" hidden>
+          <div class="success-icon">✓</div>
+          <h3>Merci, c'est envoyé !</h3>
+          <p>Votre réponse a bien été prise en compte. Nous vous recontacterons selon le moyen choisi.</p>
+          <div class="fineprint">Vous pouvez fermer cette page.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">VTC CONNECT · Les informations transmises sont utilisées uniquement pour traiter votre demande et vous recontacter. Elles ne doivent pas être utilisées pour proposer la location, le prêt ou le transfert d'une carte VTC.</div></footer>
+
+<script>
+  // CONFIGURATION : collez ici l'URL de votre Web App Google Apps Script après déploiement.
+  // Sans URL, le questionnaire fonctionne en mode démonstration mais aucune réponse n'est enregistrée.
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyT1UttIS8_puul2C8cxE_Y_8DakSAsAywsE1UWZx08Ayf0SJQxcPiLRj7BCO8BwW1Wqw/exec";
+
+  const data = {};
+  let history = [];
+  let current = "situation";
+  const area = document.getElementById("questionArea");
+  const errorBox = document.getElementById("error");
+  const nextBtn = document.getElementById("nextBtn");
+  const backBtn = document.getElementById("backBtn");
+  const progressBar = document.getElementById("progressBar");
+  const stepCount = document.getElementById("stepCount");
+
+  const questions = {
+    situation: {
+      title: "Quelle est votre situation concernant la carte VTC ?",
+      subtitle: "Choisissez la réponse qui vous correspond.",
+      options: [["has_card","Je possède déjà une carte VTC"],["in_progress","Je suis en train de l'obtenir"],["no_card","Je n'ai pas de carte VTC"]]
+    },
+    validity: {
+      title: "Votre carte VTC est-elle actuellement valide ?",
+      subtitle: "Cela nous permet de mieux comprendre votre situation.",
+      options: [["valid","Oui, elle est valable"],["expired","Non, elle est expirée"],["renewal","Renouvellement en cours"]]
+    },
+    usage: {
+      title: "Utilisez-vous actuellement des plateformes VTC ?",
+      subtitle: "Plusieurs réponses possibles ? Sélectionnez la situation la plus proche.",
+      options: [["bolt","Bolt uniquement"],["uber","Uber uniquement"],["both","Uber et Bolt"],["neither","Aucune des deux"]]
+    },
+    timeline: {
+      title: "Quand pensez-vous obtenir votre carte VTC ?",
+      subtitle: "Indiquez le délai estimé.",
+      options: [["week1","Dans 1 semaine"],["week2","Dans 2 semaines"],["monthplus","Dans plus d'un mois"]]
+    },
+    referral: {
+      title: "Connaissez-vous quelqu'un qui a une carte VTC mais ne l'utilise pas ?",
+      subtitle: "Vous pouvez simplement lui transmettre notre questionnaire, avec son accord.",
+      options: [["yes","Oui, j'en connais"],["maybe","Je peux me renseigner"],["no","Non, personne pour le moment"]]
+    },
+    contact: {
+      title: "Comment souhaitez-vous être recontacté ?",
+      subtitle: "Laissez un seul moyen de contact. Nous vous répondrons directement.",
+      options: [["whatsapp","WhatsApp"],["tiktok","TikTok"]]
+    }
+  };
+
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function optionMarkup(q){
+    return `<div class="options">${q.options.map(([value,label])=>`<div class="option"><input type="radio" name="${q.name||"answer"}" id="opt_${value}" value="${value}" ${data[q.key]===value?"checked":""}><label for="opt_${value}"><span class="radio-dot"></span><span>${label}</span></label></div>`).join("")}</div>`;
+  }
+  function render(){
+    errorBox.textContent="";
+    backBtn.hidden=history.length===0;
+    let html="", title="", subtitle="";
+    const q=questions[current];
+    if(q){
+      title=q.title; subtitle=q.subtitle;
+      html=`<h3 class="question">${title}</h3><p class="subquestion">${subtitle}</p>${optionMarkup({...q,key:current})}`;
+    } else if(current==="contact_detail"){
+      title="Où pouvons-nous vous joindre ?";
+      subtitle=data.contact==="whatsapp"?"Saisissez votre numéro WhatsApp avec l'indicatif du pays.":"Saisissez votre identifiant TikTok (@nom).";
+      html=`<h3 class="question">${title}</h3><p class="subquestion">${subtitle}</p>
+        <div class="field"><label for="contactValue">${data.contact==="whatsapp"?"Numéro WhatsApp":"Identifiant TikTok"}</label>
+        <input id="contactValue" name="contactValue" autocomplete="off" placeholder="${data.contact==="whatsapp"?"+33 6 12 34 56 78":"@votrecompte"}" value="${escapeHtml(data.contactValue||"")}"></div>
+        <div class="field"><label for="firstName">Prénom (facultatif)</label><input id="firstName" placeholder="Votre prénom" value="${escapeHtml(data.firstName||"")}"></div>
+        <label class="consent"><input type="checkbox" id="consent" ${data.consent?"checked":""}><span>J'accepte d'être recontacté par le moyen choisi au sujet de ma demande. J'ai pris connaissance de l'utilisation de mes informations indiquée en bas de page.</span></label>`;
+    } else if(current==="done"){
+      submit();
+      return;
+    }
+    area.innerHTML=html;
+    const step = history.length+1;
+    stepCount.textContent=`Étape ${Math.min(step,5)} · Questionnaire rapide`;
+    progressBar.style.width=`${Math.min(15+step*17,95)}%`;
+    nextBtn.hidden = current !== "contact_detail";
+    nextBtn.textContent="Envoyer ma réponse";
+  }
+  function getSelected(){
+    const el=area.querySelector('input[type="radio"]:checked');
+    return el?el.value:null;
+  }
+  function next(){
+    errorBox.textContent="";
+    if(questions[current]){
+      const selected=getSelected();
+      if(!selected){errorBox.textContent="Choisissez une réponse pour continuer.";return;}
+      data[current]=selected;
+      history.push(current);
+      if(current==="situation"){
+        current=selected==="has_card"?"validity":selected==="in_progress"?"timeline":"referral";
+      } else if(current==="validity") current="usage";
+      else if(current==="usage"||current==="timeline"||current==="referral") current="contact";
+      else if(current==="contact") current="contact_detail";
+    } else if(current==="contact_detail"){
+      const value=document.getElementById("contactValue").value.trim();
+      data.contactValue=value;
+      data.firstName=document.getElementById("firstName").value.trim();
+      data.consent=document.getElementById("consent").checked;
+      if(!value){errorBox.textContent="Veuillez renseigner votre moyen de contact.";return;}
+      if(data.contact==="whatsapp" && value.replace(/[+\s().-]/g,"").length<8){errorBox.textContent="Vérifiez votre numéro WhatsApp.";return;}
+      if(data.contact==="tiktok" && value.replace(/^@/,"").length<2){errorBox.textContent="Vérifiez votre identifiant TikTok.";return;}
+      if(!data.consent){errorBox.textContent="Votre accord est nécessaire pour être recontacté.";return;}
+      current="done";
+    }
+    render();
+  }
+  function back(){
+    if(current==="contact_detail"){current="contact";history.pop();}
+    else if(history.length){current=history.pop();}
+    render();
+  }
+  async function submit(){
+    document.getElementById("actions").hidden=true;
+    progressBar.style.width="100%";
+    stepCount.textContent="Terminé";
+    if(!GOOGLE_SCRIPT_URL){
+      // Démonstration : aucune donnée n'est envoyée tant que l'URL Apps Script n'est pas configurée.
+      document.getElementById("success").hidden=false;
+      area.hidden=true;
+      document.querySelector(".success p").textContent="Le questionnaire est terminé. Pour recevoir réellement les réponses, connectez le formulaire à votre feuille Google Sheets en suivant le guide fourni.";
+      return;
+    }
+    nextBtn.disabled=true;
+    const payload={...data,submittedAt:new Date().toISOString(),source:location.href};
+    try{
+      await fetch(GOOGLE_SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+      area.hidden=true;
+      document.getElementById("success").hidden=false;
+    }catch(e){
+      errorBox.textContent="L'envoi a échoué. Vérifiez votre connexion et réessayez.";
+      document.getElementById("actions").hidden=false;
+      nextBtn.disabled=false;
+      current="contact_detail";
+    }
+  }
+  area.addEventListener("change", (event) => {
+    if (event.target && event.target.matches('input[type="radio"]')) {
+      // Dès qu’une réponse est sélectionnée, passer automatiquement à la question suivante.
+      next();
+    }
+  });
+  nextBtn.addEventListener("click",next);
+  backBtn.addEventListener("click",back);
+  document.getElementById("leadForm").addEventListener("submit",e=>e.preventDefault());
+  render();
+</script>
+</body>
+</html>
